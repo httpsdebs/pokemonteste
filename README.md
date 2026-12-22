@@ -9,6 +9,10 @@
 Coleção de cartas com reflexos que respondem à inclinação.<br>
 Filtre por tipo e compare seis atributos das criaturas.
 
+## Interação
+
+Incline a carta com o toque ou o ponteiro para mudar o reflexo holográfico. Use Ver atributos para girá-la e escolha outra carta para revelar a próxima seleção.
+
 ## Tecnologias
 
 JavaScript, WebGL2, Canvas.
