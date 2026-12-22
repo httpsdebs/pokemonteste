@@ -178,7 +178,7 @@ get('motion').addEventListener('click',async()=>{
     orientation=null;
     button.setAttribute('aria-pressed','false');
     button.textContent='Ativar inclinação do aparelho';
-    note.textContent='Mova o ponteiro ou arraste sobre a carta.';
+    note.textContent='Arraste o dedo ou o ponteiro sobre a carta para mudar o reflexo.';
     scene.redraw();
     return;
   }
