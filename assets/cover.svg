@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 248" role="img" aria-labelledby="title desc">
+  <title id="title">Arquivo Pokémon</title>
+  <desc id="desc">Coleção de cartas interativas</desc>
+  <rect width="960" height="248" rx="24" fill="#091530"/>
+  <g font-family="Arial, sans-serif" fill="#ffe06b">
+    <text x="44" y="56" font-size="18" font-weight="bold" letter-spacing="4">HTTPSDEBS / 12</text>
+    <text x="42" y="134" font-size="54" font-weight="bold" fill="#ffffff">Arquivo Pokémon</text>
+    <text x="44" y="191" font-size="29">Coleção de cartas interativas</text>
+    <g transform="translate(827 124)">
+      <rect x="-85" y="-85" width="170" height="170" rx="42" transform="rotate(25)" fill="none" stroke="currentColor" color="#ffe06b" stroke-width="2"/>
+      <circle r="70"/>
+      <text y="15" font-size="44" font-weight="bold" text-anchor="middle" fill="#091530">PK</text>
+    </g>
+  </g>
+</svg>
