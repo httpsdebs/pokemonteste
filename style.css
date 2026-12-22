@@ -18,7 +18,13 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 h1{font-size:clamp(1.9rem,5vw,3.45rem);letter-spacing:-.06em}
 main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1rem,5vw,4rem);padding:2rem 0}
 .viewer{display:grid;justify-items:center;align-content:start;perspective:950px;gap:1rem}
-.card{width:min(350px,95%);aspect-ratio:5/7;border:2px solid #f59e0b;border-radius:23px;touch-action:none;box-shadow:0 16px 50px #000a;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.turntable{position:relative;width:min(350px,95%);aspect-ratio:5/7;transform-style:preserve-3d;transition:transform .56s cubic-bezier(.22,.7,.26,1)}
+.turntable.flipped{transform:rotateY(180deg)}
+.card,#back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#back{transform:rotateY(180deg);display:grid;align-content:center;padding:7%;overflow:auto;background:linear-gradient(135deg,#10283c,#091124 65%,#2a1a39);border:2px solid #f59e0b;border-radius:23px}
+#attributes{display:grid;grid-template-columns:1fr auto;gap:.5rem;font-variant-numeric:tabular-nums}
+#attributes dd{color:var(--accent);margin:0;font-weight:bold}
+.card{border:2px solid #f59e0b;border-radius:23px;touch-action:none;box-shadow:0 16px 50px #000a;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .card-content{position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:1rem;align-content:stretch;text-shadow:0 2px 5px #000}
 #number,#types,#note{font:600 .78rem/1.5 'JetBrains Mono',monospace}
 #number{color:#fdd892}
@@ -38,4 +44,4 @@ dialog::backdrop{background:#02060bdd}
 .track b{display:block;height:100%;background:#38bdf8;transform-origin:left;animation:grow .5s both}
 .track:nth-of-type(2) b{background:#f59e0b}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(max-width:650px){main{grid-template-columns:minmax(0,1fr)}.card{width:min(280px,95%)}}
+@media(max-width:650px){main{grid-template-columns:minmax(0,1fr)}.turntable{width:min(280px,95%)}}

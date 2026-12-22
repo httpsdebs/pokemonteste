@@ -63,12 +63,43 @@ function showArt(creature){
   sprite.src='./sprites/'+id+(animated?'.gif':'.png');
   art.replaceChildren(sprite);
 }
+const labels=['PS','Ataque','Defesa','Ataque especial','Defesa especial','Velocidade'];
+const flip=get('flip'), back=get('back');
+const turntable=card.parentElement;
+function turn(showBack){
+  turntable.classList.toggle('flipped',showBack);
+  flip.textContent=showBack?'Voltar à frente ↺':'Ver atributos ↻';
+  flip.setAttribute('aria-expanded',String(showBack));
+  back.inert=!showBack;
+  card.inert=showBack;
+  back.setAttribute('aria-hidden',String(!showBack));
+  card.setAttribute('aria-hidden',String(showBack));
+}
+flip.addEventListener('click',()=>turn(!card.inert));
+let cardReveal;
+reduced.addEventListener('change',()=>cardReveal?.cancel());
 function select(index){
+  if(index!==active && !reduced.matches){
+    cardReveal?.cancel();
+    cardReveal=card.animate([
+      {clipPath:'polygon(0 0,0 0,0 100%,0 100%)'},
+      {clipPath:'polygon(0 0,76% 0,38% 100%,0 100%)',offset:.46},
+      {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}
+    ],{duration:440,easing:'ease-out'});
+  }
+  turn(false);
   active=index;
   const creature=creatures[index];
   get('number').textContent='#'+String(creature[0]).padStart(3,'0');
   get('name').textContent=creature[1];
   get('types').textContent=creature[2].join(' / ');
+  get('back-name').textContent=creature[1];
+  get('attributes').replaceChildren(...labels.flatMap((label,i)=>{
+    const key=document.createElement('dt'), value=document.createElement('dd');
+    key.textContent=label;
+    value.textContent=creature[3][i];
+    return [key,value];
+  }));
   showArt(creature);
   collection.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.value)===active)));
   scene.redraw();
@@ -162,7 +193,6 @@ get('motion').addEventListener('click',async()=>{
     note.textContent='Sensor indisponível. Use o ponteiro ou toque.';
   }
 });
-const labels=['PS','Ataque','Defesa','Ataque especial','Defesa especial','Velocidade'];
 function bars(){
   const first=creatures[active], other=creatures[Number(second.value)];
   get('primary').textContent='Carta selecionada: '+first[1];

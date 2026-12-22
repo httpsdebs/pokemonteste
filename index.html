@@ -15,6 +15,7 @@
 <header><h1>Arquivo Pokémon</h1><button id="motion">Ativar inclinação do aparelho</button></header>
 <main>
   <section class="viewer" aria-label="Carta holográfica">
+    <div class="turntable">
     <article id="card" class="surface card" tabindex="0" aria-label="Carta interativa">
       <canvas aria-hidden="true"></canvas>
       <div class="card-content">
@@ -24,6 +25,12 @@
         <p id="types"></p>
       </div>
     </article>
+    <section id="back" aria-hidden="true" inert>
+      <h2 id="back-name"></h2>
+      <dl id="attributes"></dl>
+    </section>
+    </div>
+    <button type="button" id="flip" aria-controls="back" aria-expanded="false">Ver atributos ↻</button>
     <p id="note" role="status">Mova o ponteiro ou arraste sobre a carta.</p>
   </section>
   <section class="catalog" aria-labelledby="catalog-title">
